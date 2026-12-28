@@ -1,4 +1,8 @@
-# Холодос 2.0
+# Холодос
+
+[Скачать для Android](https://github.com/yaroslav-redin/holodos/releases/latest/download/holodos.apk) · [Скачать для Windows x64](https://github.com/yaroslav-redin/holodos/releases/latest/download/holodos-windows.zip)
+
+На Android откройте скачанный APK. На Windows распакуйте весь ZIP и запустите fridge_graveyard.exe.
 
 Приложение на Flutter для Android и Windows. Учёт запасов и сроков годности, поиск по штрихкоду, напоминания, статистика КБЖУ и расходов.
 
@@ -20,4 +24,4 @@ flutter run -d windows
 - Android — `flutter build apk --release`
 - Windows — `flutter build windows --release`
 
-Бинарные сборки и локальные базы не включены. [Настройки и источники данных](docs/README.md).
+[Настройки и источники данных](docs/README.md).
