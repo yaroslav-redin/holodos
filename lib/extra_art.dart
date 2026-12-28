@@ -1,4 +1,3 @@
-import 'kitchen_art.dart';
 import 'package:flutter/material.dart';
 import 'icon_catalog.dart';
 
@@ -102,10 +101,18 @@ bool paintExtra(Canvas c, String name) {
       ink = Color(0xff293a41),
       white = Colors.white,
       blue = Color(0xff7ac4dd);
-  void o(double x, double y, double w, double h, Color color) =>
-      fruit(c, x, y, w, h, color);
+  void o(double x, double y, double w, double h, Color color) => c.drawOval(
+    Rect.fromCenter(center: Offset(x, y), width: w, height: h),
+    Paint()..color = color,
+  );
   void r(double x, double y, double w, double h, double radius, Color color) =>
-      carton(c, x, y, w, h, radius, color);
+      c.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(x, y, w, h),
+          Radius.circular(radius),
+        ),
+        Paint()..color = color,
+      );
   void l(double x, double y, double x2, double y2, double width, Color color) =>
       c.drawLine(
         Offset(x, y),
@@ -120,7 +127,7 @@ bool paintExtra(Canvas c, String name) {
     for (int i = 2; i < xy.length; i += 2) {
       p.lineTo(xy[i], xy[i + 1]);
     }
-    printShape(c, p..close(), color);
+    c.drawPath(p..close(), Paint()..color = color);
   }
 
   void curve(

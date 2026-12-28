@@ -1,17 +1,17 @@
-import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import 'art.dart';
 import 'store.dart' hide Row;
 
 const accents = {
-  'Зелёный': Color(0xff387552),
+  'Зелёный': Color(0xff139575),
   'Синий': Color(0xff2878ed),
   'Красный': Color(0xffe44553),
   'Жёлтый': Color(0xffffc021),
   'Фиолетовый': Color(0xff8854e9),
 };
 const darkAccents = [
-  Color(0xff80c09c),
+  Color(0xff51e0b0),
   Color(0xff85beff),
   Color(0xffff949b),
   Color(0xffffd850),
@@ -33,64 +33,15 @@ ThemeData appTheme(int index, bool dark) {
   final primary = (dark ? darkAccents : lightAccents)[index];
   final scheme = base.copyWith(
     primary: primary,
-    surface: dark ? const Color(0xff191c1b) : const Color(0xfffaf9f5),
-    onSurface: dark ? const Color(0xffeeefea) : const Color(0xff222e28),
-    surfaceContainerLow: dark ? const Color(0xff242826) : Colors.white,
-    surfaceContainer: dark ? const Color(0xff2b302d) : const Color(0xffebece6),
-    surfaceContainerHigh: dark
-        ? const Color(0xff353b37)
-        : const Color(0xfff4f4ef),
-    outlineVariant: dark ? const Color(0xff414943) : const Color(0xffdde1d9),
-    primaryContainer: Color.alphaBlend(
-      primary.withAlpha(dark ? 46 : 27),
-      dark ? const Color(0xff242826) : Colors.white,
-    ),
-    onPrimaryContainer: primary,
     onPrimary: dark ? const Color(0xff121920) : Colors.white,
   );
   return ThemeData(
     colorScheme: scheme,
-    dividerColor: scheme.outlineVariant,
-    segmentedButtonTheme: SegmentedButtonThemeData(
-      style: ButtonStyle(
-        shape: WidgetStatePropertyAll(
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
-        ),
-        side: WidgetStatePropertyAll(BorderSide(color: scheme.outlineVariant)),
-        backgroundColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected)
-              ? scheme.surfaceContainerLow
-              : scheme.surfaceContainer,
-        ),
-        foregroundColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected)
-              ? primary
-              : scheme.onSurfaceVariant,
-        ),
-      ),
-    ),
-    chipTheme: ChipThemeData(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      side: BorderSide(color: scheme.outlineVariant),
-      selectedColor: scheme.primaryContainer,
-    ),
-    textTheme: const TextTheme(
-      headlineSmall: TextStyle(
-        fontWeight: FontWeight.w700,
-        letterSpacing: -.55,
-      ),
-      titleMedium: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
-    ),
-    textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      ),
-    ),
     scaffoldBackgroundColor: scheme.surface,
     dialogTheme: DialogThemeData(
       backgroundColor: scheme.surfaceContainerLow,
       surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(17)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
       titleTextStyle: TextStyle(
         fontSize: 21,
         fontWeight: FontWeight.w700,
@@ -101,7 +52,7 @@ ThemeData appTheme(int index, bool dark) {
       backgroundColor: scheme.surfaceContainerLow,
       showDragHandle: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
       constraints: const BoxConstraints(maxWidth: 620),
     ),
@@ -109,20 +60,20 @@ ThemeData appTheme(int index, bool dark) {
       backgroundColor: scheme.surface,
       headerBackgroundColor: scheme.primaryContainer,
       headerForegroundColor: scheme.onPrimaryContainer,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(17)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
     listTileTheme: ListTileThemeData(
       iconColor: primary,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(0, 44),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         side: BorderSide(color: scheme.outlineVariant),
       ),
     ),
@@ -135,7 +86,7 @@ ThemeData appTheme(int index, bool dark) {
         backgroundColor: index == 3 ? hue : primary,
         foregroundColor: index == 3 ? ink : scheme.onPrimary,
         minimumSize: const Size(0, 50),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         textStyle: const TextStyle(
           fontFamily: 'Roboto',
           fontSize: 16,
@@ -145,14 +96,10 @@ ThemeData appTheme(int index, bool dark) {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide(color: scheme.outlineVariant),
-      ),
       fillColor: scheme.surfaceContainerHigh.withAlpha(100),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide(color: scheme.outlineVariant),
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide.none,
       ),
     ),
   );
@@ -167,36 +114,32 @@ class GroupPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    label,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Frost(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Icon(icon, size: 20, color: theme.colorScheme.primary),
+                  const SizedBox(width: 9),
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
-                ),
-                Icon(icon, size: 18, color: theme.colorScheme.onSurfaceVariant),
-              ],
-            ),
-          ),
-          Frost(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: children,
+                ],
               ),
-            ),
+              const SizedBox(height: 12),
+              ...children,
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -212,7 +155,7 @@ class DayPill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: color.withAlpha(29),
-        borderRadius: BorderRadius.circular(11),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -237,27 +180,41 @@ class Frost extends StatelessWidget {
   final Widget child;
   final double radius;
   final bool blur;
-  final Color? tint;
   const Frost({
     super.key,
     required this.child,
-    this.radius = 14,
-    this.tint,
+    this.radius = 22,
     this.blur = false,
   });
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Container(
-      clipBehavior: Clip.antiAlias,
+    final dark = scheme.brightness == Brightness.dark;
+    final panel = DecoratedBox(
       decoration: BoxDecoration(
-        color: tint ?? scheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(blur ? 0 : radius),
-        border: blur
-            ? Border(top: BorderSide(color: scheme.outlineVariant))
-            : Border.all(color: scheme.outlineVariant),
+        borderRadius: BorderRadius.circular(radius),
+        border: Border.all(color: Colors.white.withAlpha(dark ? 38 : 200)),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: dark
+              ? [
+                  scheme.surfaceContainerHighest.withAlpha(190),
+                  scheme.surfaceContainer.withAlpha(172),
+                ]
+              : [Colors.white.withAlpha(224), Colors.white.withAlpha(137)],
+        ),
       ),
       child: child,
+    );
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: blur
+          ? BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+              child: panel,
+            )
+          : panel,
     );
   }
 }
@@ -348,7 +305,7 @@ class ScannerMask extends CustomPainter {
       Path()
         ..fillType = PathFillType.evenOdd
         ..addRect(Offset.zero & size)
-        ..addRRect(RRect.fromRectAndRadius(rect, const Radius.circular(11))),
+        ..addRRect(RRect.fromRectAndRadius(rect, const Radius.circular(16))),
       Paint()..color = const Color(0x84030f14),
     );
     for (final x in [-1.0, 1.0]) {
@@ -498,7 +455,7 @@ class Entrance extends StatelessWidget {
                                   height: 145,
                                   decoration: BoxDecoration(
                                     color: green,
-                                    borderRadius: BorderRadius.circular(11),
+                                    borderRadius: BorderRadius.circular(16),
                                   ),
                                   child: const Center(
                                     child: CustomPaint(
@@ -529,85 +486,4 @@ class Entrance extends StatelessWidget {
       },
     );
   }
-}
-
-class ShelfTrim extends Decoration {
-  final int index;
-  final bool dark;
-  const ShelfTrim(this.index, this.dark);
-  @override
-  BoxPainter createBoxPainter([VoidCallback? onChanged]) => _Trim(index, dark);
-}
-
-class _Trim extends BoxPainter {
-  final int index;
-  final bool dark;
-  _Trim(this.index, this.dark);
-  @override
-  void paint(Canvas c, Offset origin, ImageConfiguration cfg) {
-    final w = cfg.size!.width, h = cfg.size!.height;
-    c.save();
-    c.translate(origin.dx, origin.dy);
-    void strip(double x, double y, double width, double height, int color) {
-      c.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromLTWH(x, y, width, height),
-          const Radius.circular(2),
-        ),
-        Paint()..color = Color(color),
-      );
-    }
-
-    if (index == 5) {
-      for (double x = 6; x < w - 5; x += 6) {
-        strip(x, 4 + x % 9, 1, h - 18, 0x126e3210);
-      }
-      strip(3, h - 6, w - 6, 2, 0xffdb9f6b);
-    } else {
-      strip(0, 4, 5, h - 10, 0x1e41625b);
-      strip(w - 5, 4, 5, h - 10, 0x1e41625b);
-      strip(3, h - 6, w - 6, 2, 0xbaffffff);
-      if (index == 1) strip(w * .17, 1, w * .66, 3, 0xeaffffe2);
-      if (index == 3 || index == 4) {
-        strip(3, h - 16, w - 6, 12, dark ? 0x447cb8bf : 0x66b2d8d5);
-        strip(3, h - 17, w - 6, 1.5, 0xdfffffff);
-        if (index == 3) strip(w * .38, h - 15, w * .24, 4, 0xff7c9995);
-      }
-    }
-    c.restore();
-  }
-}
-
-class ReportRing extends CustomPainter {
-  final List<int> values;
-  final List<Color> colors;
-  ReportRing(this.values, this.colors);
-  @override
-  void paint(Canvas c, Size s) {
-    final paint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 12;
-    final rect = (Offset.zero & s).deflate(7);
-    final total = values.fold<int>(0, (n, v) => n + v);
-    if (total == 0) {
-      c.drawOval(rect, paint..color = colors.last.withAlpha(70));
-      return;
-    }
-    double angle = -math.pi / 2;
-    for (final (i, n) in values.indexed) {
-      if (n == 0) continue;
-      final sweep = math.pi * 2 * n / total;
-      c.drawArc(
-        rect,
-        angle,
-        sweep - (n == total ? 0 : math.min(sweep * .1, .045)),
-        false,
-        paint..color = colors[i],
-      );
-      angle += sweep;
-    }
-  }
-
-  @override
-  bool shouldRepaint(ReportRing old) => true;
 }

@@ -1,11 +1,10 @@
-import 'kitchen_art.dart';
 import 'icon_catalog.dart';
 import 'extra_art.dart';
 import 'package:flutter/material.dart';
 
 const cream = Color(0xfff6f8f7),
     ink = Color(0xff172c30),
-    green = Color(0xff286348),
+    green = Color(0xff167362),
     red = Color(0xffba4237);
 
 Widget sprite(String name, [double size = 48]) => CustomPaint(
@@ -26,19 +25,28 @@ class FoodArt extends CustomPainter {
   void paint(Canvas c, Size s) {
     c.scale(s.width / 64);
     const white = Colors.white,
-        leaf = Color(0xff538456),
-        gold = Color(0xffeaaa3f),
+        leaf = Color(0xff52a76c),
+        gold = Color(0xffffb433),
         orange = Color(0xffee772f),
-        berry = Color(0xffc74a36),
-        blue = Color(0xff5089ac),
+        berry = Color(0xffee5551),
+        blue = Color(0xff61b6db),
         brown = Color(0xff975e42),
         milk = Color(0xfffefaf0);
     bool isA(String words) => RegExp(words).hasMatch(name);
     Paint p(Color color) => Paint()..color = color;
     void oval(double x, double y, double w, double h, Color color) =>
-        fruit(c, x, y, w, h, color);
+        c.drawOval(
+          Rect.fromCenter(center: Offset(x, y), width: w, height: h),
+          p(color),
+        );
     void box(double x, double y, double w, double h, double r, Color color) =>
-        carton(c, x, y, w, h, r, color);
+        c.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(x, y, w, h),
+            Radius.circular(r),
+          ),
+          p(color),
+        );
     void stroke(Path path, double w, Color color) => c.drawPath(
       path,
       p(color)
@@ -64,36 +72,19 @@ class FoodArt extends CustomPainter {
     }
 
     oval(32, 56, 43, 6, const Color(0x16122529));
-    if (pack(c, name)) return;
     if (paintExtra(c, name)) return;
     if (name.startsWith('@')) {
-      oval(24, 56, 17, 6, gold);
-      oval(43, 56, 17, 6, gold);
-      oval(30, 35, 38, 44, ink);
-      oval(36, 38, 25, 32, milk);
-      oval(35, 19, 32, 31, ink);
-      oval(40, 23, 22, 21, milk);
-      oval(20, 40, 11, 23, const Color(0xff354c50));
-      c.drawPath(
-        Path()
-          ..moveTo(41, 24)
-          ..lineTo(59, 28)
-          ..lineTo(42, 31)
-          ..close(),
-        p(gold),
-      );
-      if (name == '@sad') {
-        stroke(
-          Path()
-            ..moveTo(33, 22)
-            ..lineTo(40, 19),
-          2,
-          ink,
-        );
-        oval(36, 27, 3, 6, blue);
-      } else {
-        oval(38, 20, 4, 5, ink);
+      oval(32, 32, 42, 50, ink);
+      oval(32, 39, 32, 34, milk);
+      for (final x in [24.0, 40.0]) {
+        oval(x, 23, 17, 18, milk);
+        oval(x, 23, 4, 5, ink);
+        oval(x, 55, 12, 6, gold);
+        if (name == '@sad') oval(x, 28, 3, 6, blue);
       }
+      box(11, 31, 42, 7, 3, berry);
+      box(42, 34, 7, 13, 3, berry);
+      oval(32, 28, 10, 6, gold);
       return;
     }
     const tan = Color(0xffe6bc7e),

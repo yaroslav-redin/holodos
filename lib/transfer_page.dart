@@ -141,7 +141,16 @@ class _TransferState extends State<TransferPage> {
         appBar: AppBar(title: const Text('Перенос запасов')),
         body: SafeArea(
           child: Container(
-            decoration: BoxDecoration(color: colors.surface),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  colors.primaryContainer.withAlpha(135),
+                  colors.surfaceContainerLow,
+                ],
+              ),
+            ),
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 620),

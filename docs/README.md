@@ -6,5 +6,3 @@
 
 
 Настройки → Офлайн-база товаров → Скачать базу. Источник https://github.com/aioke/barcodes (catalog.app, рынок РФ 2021–2022, отдельная лицензия в репозитории не указана). Скачивание напрямую по желанию пользователя, около 600 МБ свободного места для установки. Для теста flutter test --dart-define=CATALOG_ZIP=build/catalog.zip test/catalog_test.dart нужен архив barcodes_db.zip из указанного в lib/catalog.dart коммита, сохранённый как build/catalog.zip.
-
-Оформление реализовано средствами Flutter, включая CustomPainter в lib/art.dart, lib/kitchen_art.dart и lib/extra_art.dart.

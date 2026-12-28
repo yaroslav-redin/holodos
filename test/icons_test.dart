@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'dart:ui' as ui;
-import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fridge_graveyard/art.dart';
@@ -87,15 +86,6 @@ void main() {
   });
   testWidgets('Все изображения реально различаются', (t) async {
     await t.runAsync(() async {
-      if (const bool.fromEnvironment('PREVIEW') && Platform.isWindows) {
-        final loader = FontLoader('Roboto')
-          ..addFont(
-            File(
-              'C:/Windows/Fonts/segoeui.ttf',
-            ).readAsBytes().then((b) => ByteData.sublistView(b)),
-          );
-        await loader.load();
-      }
       final sheet = ui.PictureRecorder();
       final canvas = Canvas(sheet)..drawColor(cream, BlendMode.src);
       final hashes = <int, String>{};

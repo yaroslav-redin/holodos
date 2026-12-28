@@ -437,14 +437,12 @@ class _HomeState extends State<Home> {
     final days = remainingDays(r, s.now());
     return Padding(
       padding: const EdgeInsets.only(top: 9),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: palette.outlineVariant)),
-        ),
+      child: Frost(
+        radius: 18,
         child: ListTile(
           contentPadding: const EdgeInsets.symmetric(
-            horizontal: 1,
-            vertical: 3,
+            horizontal: 12,
+            vertical: 5,
           ),
           horizontalTitleGap: 10,
           leading: marked(r, s.now(), 46, photos: photos),
@@ -489,7 +487,6 @@ class _HomeState extends State<Home> {
     return DragTarget<Item>(
       onAcceptWithDetails: (d) => modify(d.data, {'place': place}),
       builder: (c, hover, _) => Container(
-        foregroundDecoration: ShelfTrim(places.indexOf(place), night),
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
@@ -507,11 +504,11 @@ class _HomeState extends State<Home> {
                 : night
                 ? [palette.surfaceContainerHighest, palette.surfaceContainer]
                 : place == places.first
-                ? const [Color(0xffa5cad9), Color(0xffedf8ff)]
+                ? const [Color(0xffc7dce9), Color(0xffedf8ff)]
                 : const [
-                    Color(0xffafc6c1),
-                    Color(0xfff6fbf4),
-                    Color(0xffd1e2dd),
+                    Color(0xffcedfdf),
+                    Color(0xfff6fbfb),
+                    Color(0xffe6f0ee),
                   ],
           ),
           borderRadius: BorderRadius.circular(9),
@@ -624,7 +621,7 @@ class _HomeState extends State<Home> {
     Widget shell(Widget child, {bool door = false}) => Container(
       padding: EdgeInsets.fromLTRB(door ? 7 : 10, 12, door ? 7 : 10, 14),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(door ? 14 : 18),
+        borderRadius: BorderRadius.circular(door ? 18 : 24),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -685,18 +682,7 @@ class _HomeState extends State<Home> {
                   ),
                 ),
               ),
-              Column(
-                children: [
-                  for (final gap in [145.0, 65.0]) ...[
-                    Container(
-                      width: 8,
-                      height: 11,
-                      color: const Color(0xffa1b3b0),
-                    ),
-                    SizedBox(height: gap),
-                  ],
-                ],
-              ),
+              const SizedBox(width: 8),
               Expanded(
                 flex: 4,
                 child: Column(
@@ -822,63 +808,70 @@ class _HomeState extends State<Home> {
         ],
       ),
       const SizedBox(height: 12),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 2),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Wrap(
-              spacing: 14,
-              runSpacing: 6,
-              alignment: WrapAlignment.spaceBetween,
-              children: [
-                Text(
-                  '$n $word',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
+      Frost(
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                spacing: 14,
+                runSpacing: 6,
+                alignment: WrapAlignment.spaceBetween,
+                children: [
+                  Text(
+                    '$n $word',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
-                Text(
-                  'До 3 дней · $soon',
-                  style: TextStyle(
-                    color: palette.primary,
-                    fontWeight: FontWeight.w600,
+                  Text(
+                    'До 3 дней · $soon',
+                    style: TextStyle(
+                      color: palette.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
-              ],
-            ),
-            if (bad > 0)
-              TextButton.icon(
-                onPressed: () => go(1, 'Истёк'),
-                icon: Icon(Icons.warning_amber_rounded, color: palette.error),
-                label: Text(
-                  'Срок истёк · $bad',
-                  style: TextStyle(color: palette.error),
-                ),
+                ],
               ),
-            const SizedBox(height: 10),
-            SegmentedButton<bool>(
-              segments: const [
-                ButtonSegment(
-                  value: false,
-                  icon: Icon(Icons.category_outlined),
-                  label: Text('Иконки'),
+              if (bad > 0)
+                TextButton.icon(
+                  onPressed: () => go(1, 'Истёк'),
+                  icon: Icon(Icons.warning_amber_rounded, color: palette.error),
+                  label: Text(
+                    'Срок истёк · $bad',
+                    style: TextStyle(color: palette.error),
+                  ),
                 ),
-                ButtonSegment(
-                  value: true,
-                  icon: Icon(Icons.photo_outlined),
-                  label: Text('Фото'),
-                ),
-              ],
-              showSelectedIcon: false,
-              selected: {photos},
-              onSelectionChanged: (v) => togglePhotos(v.single),
-            ),
-          ],
+              const SizedBox(height: 10),
+              SegmentedButton<bool>(
+                segments: const [
+                  ButtonSegment(
+                    value: false,
+                    icon: Icon(Icons.category_outlined),
+                    label: Text('Иконки'),
+                  ),
+                  ButtonSegment(
+                    value: true,
+                    icon: Icon(Icons.photo_outlined),
+                    label: Text('Фото'),
+                  ),
+                ],
+                showSelectedIcon: false,
+                selected: {photos},
+                onSelectionChanged: (v) => togglePhotos(v.single),
+              ),
+            ],
+          ),
         ),
       ),
-      const SizedBox(height: 4),
-      fridge(),
+      const SizedBox(height: 14),
+      Frost(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          child: fridge(),
+        ),
+      ),
       const SizedBox(height: 20),
       if (a.isEmpty) ...[
         title('На полках пусто', 22),
@@ -1016,7 +1009,7 @@ class _HomeState extends State<Home> {
       Row(
         children: [
           BackButton(onPressed: () => setState(() => selected = null)),
-          Expanded(child: title("Продукт", 20)),
+          const Spacer(),
           TextButton.icon(
             onPressed: () => edit(r),
             icon: const Icon(Icons.edit_outlined),
@@ -1026,19 +1019,15 @@ class _HomeState extends State<Home> {
       ),
       const SizedBox(height: 8),
       Frost(
-        tint: Color.alphaBlend(
-          palette.primary.withAlpha(night ? 28 : 18),
-          palette.surface,
-        ),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+          padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 children: [
                   Material(
-                    color: Colors.transparent,
+                    color: palette.primaryContainer.withAlpha(145),
                     borderRadius: BorderRadius.circular(20),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(20),
@@ -1068,12 +1057,7 @@ class _HomeState extends State<Home> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        title(r['name'], 22),
-                        if (days != null)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 5),
-                            child: DayPill(days),
-                          ),
+                        title(r['name'], 23),
                         if ((r['brand'] ?? '').toString().trim().isNotEmpty)
                           Text(
                             r['brand'],
@@ -1119,114 +1103,57 @@ class _HomeState extends State<Home> {
                   textAlign: TextAlign.center,
                   style: text.labelSmall,
                 ),
+              const SizedBox(height: 8),
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: 8,
+                children: [
+                  Text(
+                    "${amount(r['qty'], u)} из ${amount(r['initial'], u)}",
+                    style: text.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text('${(ratio * 100).round()}%', style: text.titleSmall),
+                ],
+              ),
+              const SizedBox(height: 9),
+              LinearProgressIndicator(
+                value: ratio,
+                minHeight: 9,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton(
+                      style: FilledButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                      ),
+                      onPressed: () => consume(r, false),
+                      child: Text(liquid ? 'Выпить' : 'Съесть'),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 50),
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        foregroundColor: palette.error,
+                      ),
+                      onPressed: () => consume(r, true),
+                      child: const Text('Выбросить'),
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
       ),
       const SizedBox(height: 14),
-      GroupPanel('Остаток', Icons.pie_chart_outline, [
-        const SizedBox(height: 8),
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          spacing: 8,
-          children: [
-            Text(
-              "${amount(r['qty'], u)} из ${amount(r['initial'], u)}",
-              style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            Text('${(ratio * 100).round()}%', style: text.titleSmall),
-          ],
-        ),
-        const SizedBox(height: 9),
-        LinearProgressIndicator(
-          value: ratio,
-          minHeight: 9,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        const SizedBox(height: 16),
-        Row(
-          children: [
-            Expanded(
-              child: FilledButton(
-                style: FilledButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                ),
-                onPressed: () => consume(r, false),
-                child: Text(liquid ? 'Выпить' : 'Съесть'),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(0, 50),
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  foregroundColor: palette.error,
-                  backgroundColor: palette.error.withAlpha(17),
-                  side: BorderSide.none,
-                ),
-                onPressed: () => consume(r, true),
-                child: const Text('Выбросить'),
-              ),
-            ),
-          ],
-        ),
-      ]),
-      GroupPanel(
-        'Пищевая ценность · на ${foodBasis(u)}',
-        Icons.restaurant_outlined,
-        [
-          if (nutrients.keys.any((key) => r[key] != null))
-            LayoutBuilder(
-              builder: (context, b) => Wrap(
-                runSpacing: 10,
-                children: [
-                  for (final entry in nutrients.entries)
-                    SizedBox(
-                      width: b.maxWidth / (b.maxWidth < 270 ? 2 : 4),
-                      child: Column(
-                        children: [
-                          Text(
-                            r[entry.key] == null
-                                ? '—'
-                                : nutrientText(r[entry.key]) +
-                                      (entry.key == 'kcal' ? '' : ' г'),
-                            style: text.titleMedium,
-                            textAlign: TextAlign.center,
-                          ),
-                          Text(
-                            entry.key == 'kcal' ? 'ккал' : entry.value,
-                            style: text.bodySmall,
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          if (macroSummary(r).isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text("В остатке · ${macroSummary(r, qty: r['qty'])}"),
-            ),
-          TextButton.icon(
-            icon: const Icon(Icons.edit_outlined),
-            label: Text(
-              foodDescription(r).isEmpty ? 'Указать КБЖУ' : 'Изменить КБЖУ',
-            ),
-            onPressed: () async {
-              final values = await editFood(
-                context,
-                nutritionOf(r),
-                u,
-                r['barcode'],
-              );
-              if (mounted && values != null) await modify(r, values);
-            },
-          ),
-        ],
-      ),
       GroupPanel('Срок годности', Icons.event_available_outlined, [
         Wrap(
           alignment: WrapAlignment.spaceBetween,
@@ -1279,6 +1206,38 @@ class _HomeState extends State<Home> {
           label: const Text('Переместить'),
         ),
       ]),
+      GroupPanel(
+        'Пищевая ценность · на ${foodBasis(u)}',
+        Icons.restaurant_outlined,
+        [
+          for (final entry in nutrients.entries)
+            if (r[entry.key] != null)
+              fact(
+                entry.value,
+                "${nutrientText(r[entry.key])} ${entry.key == 'kcal' ? 'ккал' : 'г'}",
+              ),
+          if (macroSummary(r).isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text("В остатке · ${macroSummary(r, qty: r['qty'])}"),
+            ),
+          TextButton.icon(
+            icon: const Icon(Icons.edit_outlined),
+            label: Text(
+              foodDescription(r).isEmpty ? 'Указать КБЖУ' : 'Изменить КБЖУ',
+            ),
+            onPressed: () async {
+              final values = await editFood(
+                context,
+                nutritionOf(r),
+                u,
+                r['barcode'],
+              );
+              if (mounted && values != null) await modify(r, values);
+            },
+          ),
+        ],
+      ),
       if (r['price'] != null)
         GroupPanel('Параметры', Icons.tune, [
           if (r['price'] != null) fact('Цена упаковки', money(r['price'])),
@@ -1355,15 +1314,12 @@ class _HomeState extends State<Home> {
                   child: Wrap(
                     crossAxisAlignment: WrapCrossAlignment.end,
                     children: [
-                      sprite('@sad', 108),
                       Container(
                         width: 98,
                         height: 120,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: night
-                              ? palette.surfaceContainerHighest
-                              : const Color(0xffcdd4ce),
+                          color: palette.surfaceContainerHighest,
                           border: Border.all(
                             width: 1,
                             color: const Color(0xffb5c3c4),
@@ -1376,6 +1332,7 @@ class _HomeState extends State<Home> {
                             ? const Icon(Icons.spa_outlined, size: 44)
                             : productArt(history.first, 68, photos),
                       ),
+                      sprite('@sad', 108),
                     ],
                   ),
                 ),
@@ -1430,12 +1387,9 @@ class _HomeState extends State<Home> {
                   const SizedBox(height: 5),
                   LinearProgressIndicator(
                     value: entry.value / losses.length,
-                    color: night
-                        ? const Color(0xffdfad8d)
-                        : const Color(0xffae7554),
                     minHeight: 7,
                     borderRadius: BorderRadius.circular(8),
-
+                    color: palette.tertiary,
                     backgroundColor: palette.surfaceContainerHighest,
                   ),
                 ],
@@ -1625,24 +1579,7 @@ class _HomeState extends State<Home> {
               go(i);
             }
           },
-          icon: i == 2 || wide
-              ? Icon(icons[i], size: desktop ? 32 : 26)
-              : Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(icons[i], size: desktop ? 29 : 22),
-                    Text(
-                      labels[i],
-                      style: TextStyle(
-                        fontSize: desktop ? 13 : 10,
-                        fontWeight: i == tab
-                            ? FontWeight.bold
-                            : FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-          padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 5),
+          icon: Icon(icons[i], size: desktop ? 34 : 30),
         ),
     ];
     return PopScope(
@@ -1657,7 +1594,20 @@ class _HomeState extends State<Home> {
         }
       },
       child: DecoratedBox(
-        decoration: BoxDecoration(color: palette.surface),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.alphaBlend(
+                palette.primary.withAlpha(night ? 38 : 44),
+                palette.surface,
+              ),
+              palette.surface,
+              Color.alphaBlend(palette.tertiary.withAlpha(28), palette.surface),
+            ],
+          ),
+        ),
         child: Scaffold(
           backgroundColor: Colors.transparent,
           body: SafeArea(
@@ -1682,7 +1632,7 @@ class _HomeState extends State<Home> {
               : SafeArea(
                   child: centered(
                     Padding(
-                      padding: EdgeInsets.zero,
+                      padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
                       child: Frost(
                         blur: true,
                         radius: 28,
@@ -1690,15 +1640,7 @@ class _HomeState extends State<Home> {
                           padding: const EdgeInsets.symmetric(vertical: 8),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              for (final button in buttons)
-                                Expanded(
-                                  child: FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: button,
-                                  ),
-                                ),
-                            ],
+                            children: buttons,
                           ),
                         ),
                       ),

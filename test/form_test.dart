@@ -63,7 +63,7 @@ void main() {
                   .toImage();
           final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
           await File(
-            'dist/add-2.0.png',
+            'dist/add-1.9.png',
           ).writeAsBytes(bytes!.buffer.asUint8List());
           image.dispose();
         });
@@ -85,7 +85,7 @@ void main() {
                 .toImage();
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
         await File(
-          'dist/edit-2.0.png',
+          'dist/edit-1.9.png',
         ).writeAsBytes(bytes!.buffer.asUint8List());
         image.dispose();
       });

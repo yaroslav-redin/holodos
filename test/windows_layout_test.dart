@@ -74,7 +74,7 @@ void main() {
                 .toImage();
         final data = await img.toByteData(format: ui.ImageByteFormat.png);
         await File(
-          'dist/$name-2.0.png',
+          'dist/$name-1.12.png',
         ).writeAsBytes(data!.buffer.asUint8List());
         img.dispose();
       });
@@ -87,7 +87,7 @@ void main() {
     ]) {
       t.view.physicalSize = size;
       await t.pumpAndSettle();
-      expect(find.text('Запасы'), findsOneWidget);
+      expect(find.text('Запасы'), findsNothing);
       expect(find.text('Холодос'), findsOneWidget);
       final shelf = t.getRect(find.text('Верхняя полка'));
       expect(shelf.left, greaterThan(size.width / 2 - 500));
@@ -109,7 +109,7 @@ void main() {
       await t.tap(find.byTooltip('Статистика'));
       await t.pumpAndSettle();
       expect(find.text('Холодос'), findsNothing);
-      expect(find.text('Статистика'), findsNWidgets(2));
+      expect(find.text('Статистика'), findsOneWidget);
       await t.tap(find.byTooltip('Домой'));
       await t.pumpAndSettle();
     }

@@ -84,7 +84,7 @@ void main() {
                   .toImage();
           final data = await img.toByteData(format: ui.ImageByteFormat.png);
           await File(
-            'dist/$name-$dark-2.0.png',
+            'dist/$name-$dark-1.10.png',
           ).writeAsBytes(data!.buffer.asUint8List());
           img.dispose();
         });

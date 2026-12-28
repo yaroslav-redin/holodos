@@ -179,7 +179,7 @@ class _MacroPanelState extends State<MacroPanel> {
       }
     }
     final total = macros.keys.fold<double>(0, (n, k) => n + (totals[k] ?? 0));
-    const colors = [Color(0xff5286a2), Color(0xffcc8e37), Color(0xff39765c)];
+    const colors = [Color(0xff2389d7), Color(0xffe6a423), Color(0xff1daf85)];
     final theme = Theme.of(context);
     return GroupPanel('Питание · БЖУ', Icons.restaurant_outlined, [
       Wrap(
@@ -211,33 +211,19 @@ class _MacroPanelState extends State<MacroPanel> {
         ),
         if (total > 0)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 15),
-            child: Center(
-              child: SizedBox.square(
-                dimension: 118,
-                child: CustomPaint(
-                  painter: ReportRing([
-                    for (final key in macros.keys)
-                      ((totals[key] ?? 0) / total * 100000).round(),
-                  ], colors),
-                  child: Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          totals['kcal']?.round().toString() ?? 'БЖУ',
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Text(
-                          totals['kcal'] == null ? 'по массе' : 'ккал',
-                          style: theme.textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(9),
+              child: Flex(
+                direction: Axis.horizontal,
+                children: [
+                  for (final (i, k) in macros.keys.indexed)
+                    if ((totals[k] ?? 0) > 0)
+                      Expanded(
+                        flex: 1 + (10000 * totals[k]! / total).round(),
+                        child: Container(height: 12, color: colors[i]),
+                      ),
+                ],
               ),
             ),
           ),

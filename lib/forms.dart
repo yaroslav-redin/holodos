@@ -432,7 +432,17 @@ Future<Row?> entry(
             ),
             body: SafeArea(
               child: DecoratedBox(
-                decoration: BoxDecoration(color: colors.surface),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      colors.primaryContainer.withAlpha(145),
+                      colors.surfaceContainerLow,
+                      colors.secondaryContainer.withAlpha(80),
+                    ],
+                  ),
+                ),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 620),

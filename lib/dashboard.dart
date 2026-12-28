@@ -1,5 +1,5 @@
 import 'nutrition.dart';
-
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'store.dart' hide Row;
 import 'visual.dart';
@@ -191,11 +191,11 @@ class Dashboard extends StatelessWidget {
       groups[group] = groups[group]! + 1;
     }
     const hues = [
-      Color(0xff39765c),
-      Color(0xffe6b24e),
-      Color(0xffce623b),
-      Color(0xff9c5046),
-      Color(0xff859990),
+      Color(0xff19b682),
+      Color(0xffefbf35),
+      Color(0xffef734b),
+      Color(0xffa75469),
+      Color(0xff93a2b7),
     ];
     final names = stock
         .map((e) => e['name'].toString().trim().toLowerCase())
@@ -321,7 +321,7 @@ class Dashboard extends StatelessWidget {
               SizedBox.square(
                 dimension: 94,
                 child: CustomPaint(
-                  painter: ReportRing(groups.values.toList(), hues),
+                  painter: _Ring(groups.values.toList(), hues),
                   child: Center(
                     child: Text(
                       '${stock.length}',
@@ -397,4 +397,38 @@ class Dashboard extends StatelessWidget {
       ],
     );
   }
+}
+
+class _Ring extends CustomPainter {
+  final List<int> values;
+  final List<Color> colors;
+  _Ring(this.values, this.colors);
+  @override
+  void paint(Canvas c, Size s) {
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 12;
+    final rect = (Offset.zero & s).deflate(7);
+    final total = values.fold<int>(0, (n, v) => n + v);
+    if (total == 0) {
+      c.drawOval(rect, paint..color = colors.last.withAlpha(70));
+      return;
+    }
+    double angle = -math.pi / 2;
+    for (final (i, n) in values.indexed) {
+      if (n == 0) continue;
+      final sweep = math.pi * 2 * n / total;
+      c.drawArc(
+        rect,
+        angle,
+        sweep - (n == total ? 0 : math.min(sweep * .1, .045)),
+        false,
+        paint..color = colors[i],
+      );
+      angle += sweep;
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Ring old) => true;
 }
