@@ -1,0 +1,46 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Холодос · Домашняя кухня</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6e6df;color:#222e28;font:15px "Segoe UI",sans-serif}main{max-width:412px;margin:auto;background:#faf9f5;padding:22px 18px 0;min-height:100vh}header,section,nav,article{display:flex;align-items:center;gap:14px}h1,h2{margin:0 auto 0 0;letter-spacing:-.8px}h1{font-size:31px}h2{font-size:22px}svg{display:block}header svg,nav svg,section svg{width:23px;height:23px}header{gap:20px}p{color:#626c65;margin:5px 0 17px}p b{color:#a84925;font-weight:600}aside{display:flex;background:#ebece6;border-radius:11px;padding:3px;margin-bottom:17px}aside span{width:50%;text-align:center;line-height:32px;font-size:14px;font-weight:600;color:#71766e}aside span:first-child{background:white;color:#265d44;box-shadow:0 1px 3px #162c2026;border-radius:8px}#scene{width:100%;overflow:visible;margin-bottom:20px}section{margin-bottom:5px}section small{color:#39694f;font-size:14px;font-weight:600}article{padding:11px 0;border-bottom:1px solid #dedfd8;gap:10px}article svg{width:45px;height:48px}article div{flex:1;font-weight:600}article small{display:block;font-weight:400;color:#69756f;margin-top:3px;font-size:13px}article strong{font-size:14px;color:#b83829}nav{justify-content:space-between;margin:9px -18px 0;padding:10px 12px 14px;background:white;border-top:1px solid #dedfd8;gap:0}nav span{width:19%;text-align:center;font-size:11px;color:#66736b}nav svg{margin:0 auto 4px}nav span:first-child{color:#216743;font-weight:bold}nav span:nth-child(3){width:48px;padding:12px;background:#286348;color:white;border-radius:16px}nav span:nth-child(3) svg{margin:auto}
+</style><main><header><h1>Холодос</h1></header><p>13 продуктов &nbsp;·&nbsp; <b>2 съесть в ближайшие дни</b></p><aside><span>Иконки</span><span>Фото</span></aside>
+<svg id="scene" viewBox="0 0 360 366" xmlns="http://www.w3.org/2000/svg"><defs id="defs">
+<linearGradient id="metal"><stop stop-color="#a8bab9"/><stop offset=".04" stop-color="#f8fcf8"/><stop offset=".94" stop-color="#e7eeea"/><stop offset="1" stop-color="#90a6a7"/></linearGradient>
+<linearGradient id="ice" x2="0" y2="1"><stop stop-color="#aacbd7"/><stop offset=".45" stop-color="#e1f3fc"/><stop offset="1" stop-color="#c1dfec"/></linearGradient>
+<linearGradient id="cool" x2="0" y2="1"><stop stop-color="#adc4bf"/><stop offset=".38" stop-color="#f6fbf4"/><stop offset="1" stop-color="#d1e2dd"/></linearGradient>
+<linearGradient id="wood"><stop stop-color="#784222"/><stop offset=".16" stop-color="#b87444"/><stop offset=".88" stop-color="#d59860"/><stop offset="1" stop-color="#8f522a"/></linearGradient>
+<filter id="shade" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-opacity=".17"/></filter>
+</defs><g id="shell" filter="url(#shade)"></g><g id="inner"></g></svg>
+<section><h2>Съесть первыми</h2><small>Все запасы →</small></section><footer></footer><nav></nav></main>
+<script>
+const $=q=>document.querySelector(q), rect=(x,y,w,h,c,r=2,s='none')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="'+s+'"/>',txt=(x,y,t,c='#415e59',s=11)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+s+'" font-weight="600" text-anchor="middle">'+t+'</text>',path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>',oval=(x,y,w,h,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+c+'"/>'
+$('#shell').innerHTML=rect(2,2,220,356,'url(#metal)',17,'#a8b7b1')+rect(232,13,126,217,'url(#metal)',15,'#a8b7b1')+rect(233,242,125,116,'url(#wood)',8,'#834924')
+let v=rect(10,11,204,336,'#728e8b',11)+rect(240,29,110,190,'#849b97',9)+rect(276,20,36,4,'#78928f')+rect(221,32,12,11,'url(#metal)')+rect(221,208,12,11,'url(#metal)')
+for(let [x,y,w,h,title] of [[13,14,198,75,'Морозилка'],[13,95,198,81,'Верхняя полка'],[13,182,198,79,'Нижняя полка'],[13,267,198,77,'Овощной ящик'],[243,32,104,89,'Дверца'],[243,127,104,89,'']]){
+v+=rect(x,y,w,h,y==14?'url(#ice)':'url(#cool)',6)+path('M'+x+' '+(y+2)+'l7 6v'+(h-17)+'l-7 8Z','#55726f24')+rect(x+w-7,y+3,6,h-6,'#55726f20')+txt(x+w/2,y+15,title)+rect(x,y+h-4,w,5,'#96baba')+rect(x,y+h-5,w,2,'#fff')
+}
+v+=rect(43,96,138,3,'#ffffec')+rect(242,250,107,99,'#773d21',4)+rect(247,254,97,90,'#ac7044')+txt(295,271,'Шкаф','#fff4d8',12)
+for(let i=0;i<16;i++)v+=rect(248+i*6,258+i%5,1,77-i%7,'#64351c26')
+const jar=(c,t)=>rect(5,14,30,38,c,6,'#64492d')+rect(4,11,32,7,'#504537')+rect(5,23,30,21,'#fff1c8')+txt(20,36,t,'#553e23',8)
+const bottle=(c,k,t)=>path('M14 5H26V14Q26 17 32 22V50Q32 54 28 54H12Q8 54 8 50V22Q14 17 14 14Z',c)+rect(13,1,14,6,k)+rect(8,25,24,20,'#fff7dd')+rect(8,25,24,4,k)+txt(20,39,t,k,7)+rect(10,21,3,29,'#ffffff50')
+const food=[
+rect(0,14,40,37,'#265b78',3)+rect(1,17,38,3,'#a8cbdc')+txt(20,30,'ГОРОШЕК','white',7)+[8,14,20,26,32].map((x,i)=>oval(x,40+i%2*4,5,5,'#96bc44')).join(''),
+path('M6 22L33 13L38 44L10 51Z','#bb4740')+path('M7 25L34 16L35 25L9 33Z','#ffdfb4')+txt(22,39,'ICE','white',9),
+path('M5 15L12 5H27L35 15V53H5Z','#fffdf1')+rect(10,2,19,5,'#275e97')+rect(5,15,30,7,'#428ac2')+rect(5,42,30,11,'#3274ad')+txt(20,31,'МОЛОКО','#225487',7)+txt(20,39,'3,2%','#225487',6)+rect(29,15,6,38,'#24466326'),
+path('M2 25H38L33 52H7Z','#fefaf5')+rect(0,22,40,5,'#8e3452')+txt(20,37,'ЙОГУРТ','#8e3452',7)+oval(20,45,5,5,'#b52f44'),
+path('M1 34L29 20L40 33V50H1Z','#f6bb45')+path('M1 34L29 20L40 33Z','#ffe59a')+oval(10,40,4,4,'#d58b23')+oval(28,44,5,4,'#d58b23'),
+jar('#984534','ДЖЕМ'),bottle('#edf1da','#397156','КЕФИР'),
+oval(17,36,15,17,'#c84933')+oval(25,36,13,16,'#db5233')+path('M20 24Q22 10 34 14Q32 23 20 24M20 25L15 14L18 13Z','#45703c')+oval(10,30,3,5,'#ffb48e'),
+path('M5 26Q8 17 21 24L38 52Q34 56 5 26','#ec782d')+path('M13 25L0 19L3 15L11 19L5 7L11 6L16 23Z','#477e48'),
+bottle('#ab3927','#80251f','СОУС'),bottle('#efb736','#357447','СОК'),bottle('#dbac38','#685729','МАСЛО'),jar('#a86334','КОФЕ')]
+function item(i,x,y){
+let c=i==2?'#c73c29':i==3?'#e77a15':[4,7,10].includes(i)?'#edbf32':'#40915c'
+let dy=[12,10,0,17,14,7,0,11,9,0,0,0,7][i];return '<g transform="translate('+x+' '+y+')">'+oval(20,52,21,3,'#304d4533')+food[i]+oval(38,9+dy,7,7,'white')+oval(38,9+dy,5.6,5.6,c)+([2,3].includes(i)?txt(38,12+dy,'!','white',9):'')+'</g>'}
+;[[61,30],[119,30],[35,116],[92,116],[149,116],[56,201],[122,201],[59,281],[120,281],[273,59],[273,152],[250,285],[300,285]].forEach(([x,y],i)=>v+=item(i,x,y))
+for(let [x,y,w] of [[17,318,190],[245,96,100],[245,190,100]])v+=rect(x,y,w,21,'#c2e0dd88',4,'#accac7')+rect(x,y,w,2,'white')
+$('#inner').innerHTML=v+rect(88,320,48,5,'#799a98')+rect(88,324,48,2,'white')+rect(242,341,107,6,'#dea56c')
+function icon(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+d+'"/></svg>'}
+$('header').innerHTML+=icon('M3 7H21L17 3M21 17H3L7 21')+icon('M9 5L10 2H14L15 5L18 6L20 6L22 10L20 12L22 15L20 18L17 18L15 19L14 22H10L9 19L6 18H4L2 15L4 12L2 9L4 6H7Z M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0')
+$('footer').innerHTML=['Молоко 3,2%','Йогурт с вишней'].map((n,i)=>'<article><svg viewBox="-5 0 50 56">'+food[i+2]+'</svg><div>'+n+'<small>'+(i?'125 г':'500 мл')+' · Верхняя полка</small></div><strong style="color:'+(i?'#ae570d':'#ba3826')+'">'+(i?'3 дня':'Завтра')+'</strong></article>').join('')
+$('nav').innerHTML=['M5 3Q5 2 7 2H17Q19 2 19 4V21H5ZM5 9H19M8 5V6M8 12V15','M3 5H5M9 5H21M3 12H5M9 12H21M3 19H5M9 19H21','M12 3V21M3 12H21','M4 20V12M12 20V4M20 20V9','M5 20V10A7 7 0 0 1 19 10V20M2 21H22M12 8V15M9 11H15'].map((d,i)=>'<span>'+icon(d)+['Домой','Запасы','','Статистика','Кладбище'][i]+'</span>').join('')
+</script>
+
+<link rel="stylesheet" href="pages.css"><script src="pages.js"></script>
